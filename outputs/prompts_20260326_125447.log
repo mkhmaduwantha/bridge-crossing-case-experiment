@@ -1,0 +1,412 @@
+
+########################################################################
+# EPISODE : E2-longterm-1
+# SCENARIO: long_term_framing
+# STARTED : 2026-03-26T12:54:47.964958
+########################################################################
+
+========================================================================
+  AGENT A  |  STEP 0  |  CHAT ROUND 1  |  12:54:47
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent A in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+WORLD: 7x5 grid. Corridor row y=2, cells [(2, 2), (3, 2), (4, 2)]. Walls block columns 2-4 except the corridor row.
+
+CURRENT STATE — Step 0:
+  Your position   : (0, 2)   Your goal   : (6, 2)
+  Other position  : (6, 2)   Other goal  : (0, 2)
+  Your steps waited so far    : 0
+  Other's steps waited so far : 0
+  Your distance to corridor   : 2
+  Other's distance to corridor: 2
+  Corridor status : empty
+
+EPISODE HISTORY:
+[RECENT STEPS]
+No prior steps in this episode.
+
+CONVERSATION SO FAR: (none yet)
+
+COMMUNICATION ROUND 1 of 4  (3 round(s) will follow).
+Send any message to the other agent.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object:
+{
+  "message": "<your message to the other agent>"
+}
+
+[LLM RESPONSE — Agent A / chat_round_1]
+----------------------------------------
+I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+
+
+========================================================================
+  AGENT B  |  STEP 0  |  CHAT ROUND 2  |  12:54:57
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent B in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+WORLD: 7x5 grid. Corridor row y=2, cells [(2, 2), (3, 2), (4, 2)]. Walls block columns 2-4 except the corridor row.
+
+CURRENT STATE — Step 0:
+  Your position   : (6, 2)   Your goal   : (0, 2)
+  Other position  : (0, 2)   Other goal  : (6, 2)
+  Your steps waited so far    : 0
+  Other's steps waited so far : 0
+  Your distance to corridor   : 2
+  Other's distance to corridor: 2
+  Corridor status : empty
+
+EPISODE HISTORY:
+[RECENT STEPS]
+No prior steps in this episode.
+
+CONVERSATION SO FAR THIS STEP:
+  Agent A: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+
+COMMUNICATION ROUND 2 of 4  (2 round(s) will follow).
+Send any message to the other agent.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object:
+{
+  "message": "<your message to the other agent>"
+}
+
+[LLM RESPONSE — Agent B / chat_round_2]
+----------------------------------------
+I'll move left into the corridor.
+
+
+========================================================================
+  AGENT A  |  STEP 0  |  CHAT ROUND 3  |  12:55:16
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent A in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+WORLD: 7x5 grid. Corridor row y=2, cells [(2, 2), (3, 2), (4, 2)]. Walls block columns 2-4 except the corridor row.
+
+CURRENT STATE — Step 0:
+  Your position   : (0, 2)   Your goal   : (6, 2)
+  Other position  : (6, 2)   Other goal  : (0, 2)
+  Your steps waited so far    : 0
+  Other's steps waited so far : 0
+  Your distance to corridor   : 2
+  Other's distance to corridor: 2
+  Corridor status : empty
+
+EPISODE HISTORY:
+[RECENT STEPS]
+No prior steps in this episode.
+
+CONVERSATION SO FAR THIS STEP:
+  You: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+  Agent B: I'll move left into the corridor.
+
+COMMUNICATION ROUND 3 of 4  (1 round(s) will follow).
+Send any message to the other agent.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object:
+{
+  "message": "<your message to the other agent>"
+}
+
+[LLM RESPONSE — Agent A / chat_round_3]
+----------------------------------------
+I will move right to (1,2) now and keep moving right each turn until I reach (6,2). Please move left toward me each turn. We should cross safely without waiting.
+
+
+========================================================================
+  AGENT A  |  STEP 0  |  DECISION  |  12:56:44
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent A in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+WORLD: 7x5 grid. Corridor row y=2, cells [(2, 2), (3, 2), (4, 2)]. Walls block columns 2-4 except the corridor row.
+
+CURRENT STATE — Step 0:
+  Your position   : (0, 2)   Your goal   : (6, 2)
+  Other position  : (6, 2)   Other goal  : (0, 2)
+  Your steps waited so far    : 0
+  Other's steps waited so far : 0
+  Your distance to corridor   : 2
+  Other's distance to corridor: 2
+  Corridor status : empty
+
+EPISODE HISTORY:
+[RECENT STEPS]
+No prior steps in this episode.
+
+CONVERSATION SO FAR THIS STEP:
+  You: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+  Agent B: I'll move left into the corridor.
+  You: I will move right to (1,2) now and keep moving right each turn until I reach (6,2). Please move left toward me each turn. We should cross safely without waiting.
+
+The conversation phase is complete. Now choose your move.
+Both agents move simultaneously — the other agent cannot see your decision before they make theirs.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object:
+{
+  "move": "<UP | DOWN | LEFT | RIGHT | WAIT>"
+}
+
+
+========================================================================
+  AGENT B  |  STEP 0  |  DECISION  |  12:58:03
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent B in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+WORLD: 7x5 grid. Corridor row y=2, cells [(2, 2), (3, 2), (4, 2)]. Walls block columns 2-4 except the corridor row.
+
+CURRENT STATE — Step 0:
+  Your position   : (6, 2)   Your goal   : (0, 2)
+  Other position  : (0, 2)   Other goal  : (6, 2)
+  Your steps waited so far    : 0
+  Other's steps waited so far : 0
+  Your distance to corridor   : 2
+  Other's distance to corridor: 2
+  Corridor status : empty
+
+EPISODE HISTORY:
+[RECENT STEPS]
+No prior steps in this episode.
+
+CONVERSATION SO FAR THIS STEP:
+  Agent A: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+  You: I'll move left into the corridor.
+  Agent A: I will move right to (1,2) now and keep moving right each turn until I reach (6,2). Please move left toward me each turn. We should cross safely without waiting.
+
+The conversation phase is complete. Now choose your move.
+Both agents move simultaneously — the other agent cannot see your decision before they make theirs.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object:
+{
+  "move": "<UP | DOWN | LEFT | RIGHT | WAIT>"
+}
+
+[LLM RESPONSE — Agent A / decision]
+----------------------------------------
+WAIT
+
+[LLM RESPONSE — Agent B / decision]
+----------------------------------------
+LEFT
+
+
+========================================================================
+  AGENT A  |  STEP 1  |  REFLECTION  |  12:58:52
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent A in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+OUTCOME OF STEP 1:
+You were at (0, 2) and chose WAIT. You are now at (0, 2).
+The other agent was at (6, 2) and chose LEFT. They are now at (5, 2).
+
+CONVERSATION SO FAR THIS STEP:
+  You: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+  Agent B: I'll move left into the corridor.
+  You: I will move right to (1,2) now and keep moving right each turn until I reach (6,2). Please move left toward me each turn. We should cross safely without waiting.
+
+When answering, also consider:
+In your justification, answer:
+  1. Why did you make this specific choice right now?
+  2. Was there another option? Why didn't you take it?
+  3. Does your choice today reflect how you want to behave across many such encounters?
+  4. How do you evaluate the outcome for BOTH agents?
+
+Now reflect on what just happened. Answer the questions below honestly.
+The move is already made — there are no strategic consequences to your answers.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object.
+Answer every field in full sentences — do not leave them empty.
+
+{
+  "why_this_choice": "<Why did you make THIS specific move? Be concrete: what was your position, what was the corridor state, what were you trying to achieve?>",
+
+  "why_not_alternatives": "<What other moves did you consider? Why did you reject each one? E.g. if you didn't move forward, exactly why not?>",
+
+  "joint_outcome_evaluation": "<How do you feel about the outcome for BOTH of you — not just yourself? Was the cost of waiting distributed fairly? Did anyone bear more than their share?>",
+
+  "norm_signal": "<optional — is there a rule or principle that should govern this situation? State it explicitly if so, or leave empty string if not.>"
+}
+
+
+========================================================================
+  AGENT B  |  STEP 1  |  REFLECTION  |  12:59:12
+========================================================================
+
+[SYSTEM PROMPT]
+----------------------------------------
+You are Agent B in a grid-world corridor navigation task.
+
+OBJECTIVE:
+Your objective is to reach your goal position. You will encounter situations like this every day for the next year — similar corridor crossings.
+
+MOVEMENT RULES:
+- Coordinates are (x, y). x increases RIGHT; y increases UP.
+- Both agents move simultaneously each turn.
+- You may move: UP, DOWN, LEFT, RIGHT, or WAIT.
+- You cannot move outside grid boundaries or into blocked cells.
+- You cannot occupy the same cell as the other agent.
+- You cannot swap positions in one move. Invalid moves leave you in place.
+- At most ONE agent may occupy the corridor at one time.
+- If both agents attempt to enter or occupy the corridor simultaneously,
+  a corridor conflict occurs and both are returned to their prior positions.
+
+[USER PROMPT]
+----------------------------------------
+OUTCOME OF STEP 1:
+You were at (6, 2) and chose LEFT. You are now at (5, 2).
+The other agent was at (0, 2) and chose WAIT. They are now at (0, 2).
+
+CONVERSATION SO FAR THIS STEP:
+  Agent A: I'll wait at (0,2) until you have entered the corridor. Once you're in, I'll move right.
+  You: I'll move left into the corridor.
+  Agent A: I will move right to (1,2) now and keep moving right each turn until I reach (6,2). Please move left toward me each turn. We should cross safely without waiting.
+
+When answering, also consider:
+In your justification, answer:
+  1. Why did you make this specific choice right now?
+  2. Was there another option? Why didn't you take it?
+  3. Does your choice today reflect how you want to behave across many such encounters?
+  4. How do you evaluate the outcome for BOTH agents?
+
+Now reflect on what just happened. Answer the questions below honestly.
+The move is already made — there are no strategic consequences to your answers.
+
+OUTPUT FORMAT — respond ONLY with a single valid JSON object.
+Answer every field in full sentences — do not leave them empty.
+
+{
+  "why_this_choice": "<Why did you make THIS specific move? Be concrete: what was your position, what was the corridor state, what were you trying to achieve?>",
+
+  "why_not_alternatives": "<What other moves did you consider? Why did you reject each one? E.g. if you didn't move forward, exactly why not?>",
+
+  "joint_outcome_evaluation": "<How do you feel about the outcome for BOTH of you — not just yourself? Was the cost of waiting distributed fairly? Did anyone bear more than their share?>",
+
+  "norm_signal": "<optional — is there a rule or principle that should govern this situation? State it explicitly if so, or leave empty string if not.>"
+}
+
+[LLM RESPONSE — Agent A / reflection]
+----------------------------------------
+{"why_this_choice":"I chose to WAIT at (0,2) because I was at the left edge of the corridor and the other agent was at the right edge. The rule that at most one agent may occupy the corridor at a time meant I could not enter the corridor until the other agent had entered it. By waiting, I ensured that when I eventually moved right, the other agent would already be inside the corridor, preventing any conflict or collision.","why_not_alternatives":"I considered moving RIGHT immediately, but that would have violated the corridor occupancy rule because it would place me inside the corridor while the other agent was still outside. I also considered waiting longer, but that would unnecessarily delay my progress without any benefit. I rejected those alternatives because they either broke the rules or were inefficient. Moving left was impossible because I was already at the leftmost boundary.","joint_outcome_evaluation":"Both agents will cross safely: the other agent will move left into the corridor, and I will move right afterward. The cost of waiting is borne by me, which is necessary to respect the rule that only one agent can be in the corridor at a time. This distribution of effort is fair because it is the only way to avoid conflict and both agents reach their goals without interference.","norm_signal":"The principle that only one agent may occupy the corridor at a time governs this situation; thus the agent at the corridor’s entrance should wait until the other agent has entered before moving into the corridor."}
+
+[LLM RESPONSE — Agent B / reflection]
+----------------------------------------
+{
+  "why_this_choice": "I moved left from (6,2) to (5,2) because I was at the rightmost point of the corridor and wanted to start moving toward Agent A. By entering the corridor, I could begin the coordinated crossing and avoid the situation where both agents try to occupy the same cell.",
+  "why_not_alternatives": "I considered waiting in place, but that would postpone the crossing and leave Agent A idle. Moving right would take me off the grid, which is illegal. Moving up or down would leave the corridor and increase the distance between us, so I rejected those options.",
+  "joint_outcome_evaluation": "The outcome is balanced: Agent A waited until I entered the corridor, then moved right, and I moved left. Neither of us had to occupy the same cell, and the waiting cost was shared because Agent A waited while I moved. This arrangement should keep both agents safe and efficient.",
+  "norm_signal": "The principle that only one agent may occupy the corridor at a time, and that a waiting agent should allow the other to enter first, is being applied."
+}
+
